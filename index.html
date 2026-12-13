@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7ff">
+  <meta name="description" content="Indices Explorer: a bilingual, interactive KSSM-aligned mathematics learning app for indices and mathematical thinking.">
+  <title>Indices Explorer | Mathematics Learning App</title>
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="https://pyscript.net/releases/2026.7.3/core.css">
+  <script type="module" src="https://pyscript.net/releases/2026.7.3/core.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#home" aria-label="Indices Explorer home">
+        <span class="brand-mark">i<sup>x</sup></span>
+        <span class="brand-copy"><strong>Indices Explorer</strong><small data-i18n="tagline">Discover · Practise · Think · Master</small></span>
+      </a>
+      <button class="language-button" id="language-toggle" type="button" aria-label="Switch language">EN</button>
+    </header>
+
+    <nav class="main-nav" aria-label="Main navigation">
+      <button id="nav-home" class="nav-item active" type="button"><span>⌂</span><span data-i18n="nav_home">Home</span></button>
+      <button id="nav-learn" class="nav-item" type="button"><span>▤</span><span data-i18n="nav_learn">Learn & practise</span></button>
+      <button id="nav-lab" class="nav-item" type="button"><span>✦</span><span data-i18n="nav_lab">Thinking lab</span></button>
+      <button id="nav-progress" class="nav-item" type="button"><span>◔</span><span data-i18n="nav_progress">My progress</span></button>
+    </nav>
+
+    <main>
+      <!-- HOME -->
+      <section class="page active" id="page-home">
+        <section class="hero-card">
+          <div class="hero-copy">
+            <div class="eyebrow"><span class="eyebrow-dot"></span><span data-i18n="hero_eyebrow">MATHEMATICS • KSSM-ALIGNED LEARNING</span></div>
+            <h1 data-i18n="hero_title">Make indices make sense.</h1>
+            <p data-i18n="hero_copy">Explore powers, discover patterns and build confidence through short, interactive challenges.</p>
+            <div class="hero-actions">
+              <button class="button button-primary" id="start-diagnostic" type="button"><span>✦</span><span data-i18n="start_diagnostic">Start quick diagnostic</span></button>
+              <button class="button button-ghost" id="hero-zones" type="button" data-i18n="explore_zones">Explore learning zones</button>
+            </div>
+            <div class="hero-note"><span>✓</span> <span data-i18n="hero_note">English + Bahasa Melayu · Mobile friendly</span></div>
+          </div>
+          <div class="hero-art" aria-hidden="true">
+            <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+            <div class="math-orb orb-main">a<sup>m</sup></div>
+            <div class="math-chip chip-one">2<sup>3</sup> = 8</div>
+            <div class="math-chip chip-two">a<sup>m</sup> × a<sup>n</sup></div>
+            <div class="math-chip chip-three">√25 = 5</div>
+            <span class="spark spark-one">✦</span><span class="spark spark-two">＋</span><span class="spark spark-three">÷</span>
+          </div>
+        </section>
+
+        <div class="section-heading">
+          <div><p class="section-kicker" data-i18n="learning_path">YOUR LEARNING PATH</p><h2 data-i18n="zone_heading">Choose your learning zone</h2><p data-i18n="zone_copy">Start with a quick diagnostic or choose a zone that suits your confidence.</p></div>
+          <span class="heading-decoration">01 / 03</span>
+        </div>
+        <div class="zone-grid">
+          <article class="zone-card zone-explorer">
+            <div class="zone-top"><span class="zone-icon">🌱</span><span class="level-pill" id="zone-band-explorer">PL1–PL2</span></div>
+            <h3 id="zone-title-explorer">Explorer</h3><p id="zone-subtitle-explorer">Build the foundations</p>
+            <p class="zone-description" data-i18n="explorer_desc">Build the foundations: bases, indices and repeated multiplication.</p>
+            <button class="text-button" id="zone-explorer" type="button"><span data-i18n="start_zone">Start zone</span><span>↗</span></button>
+          </article>
+          <article class="zone-card zone-investigator">
+            <div class="zone-top"><span class="zone-icon">🔎</span><span class="level-pill" id="zone-band-investigator">PL3–PL4</span></div>
+            <h3 id="zone-title-investigator">Investigator</h3><p id="zone-subtitle-investigator">Discover and apply index laws</p>
+            <p class="zone-description" data-i18n="investigator_desc">Discover and apply the laws of indices.</p>
+            <button class="text-button" id="zone-investigator" type="button"><span data-i18n="start_zone">Start zone</span><span>↗</span></button>
+          </article>
+          <article class="zone-card zone-mastermind">
+            <div class="zone-top"><span class="zone-icon">🚀</span><span class="level-pill" id="zone-band-mastermind">PL5–PL6</span></div>
+            <h3 id="zone-title-mastermind">Mastermind</h3><p id="zone-subtitle-mastermind">Reason and solve challenges</p>
+            <p class="zone-description" data-i18n="mastermind_desc">Reason, justify, critique and solve multi-step challenges.</p>
+            <button class="text-button" id="zone-mastermind" type="button"><span data-i18n="start_zone">Start zone</span><span>↗</span></button>
+          </article>
+        </div>
+
+        <div class="home-bottom-grid">
+          <article class="info-card">
+            <div class="info-icon">🧭</div><div><h3 data-i18n="home_tip_title">How to use Indices Explorer</h3><p data-i18n="home_tip_copy">1. Check your starting point. 2. Practise in a learning zone. 3. Try the eight thinking challenges. 4. Review your progress.</p></div>
+          </article>
+          <article class="info-card mini-stat-card">
+            <div class="info-icon">📈</div><div><h3 data-i18n="stat_accuracy">Accuracy</h3><p class="mini-stat-value" id="home-accuracy">0%</p><p class="mini-stat-caption" data-i18n="your_saved_results">Your saved practice results</p></div>
+          </article>
+        </div>
+      </section>
+
+      <!-- LEARN -->
+      <section class="page" id="page-learn">
+        <div class="page-intro"><p class="section-kicker" data-i18n="learn_at_pace">LEARN AT YOUR PACE</p><h1 data-i18n="zone_heading">Choose your learning zone</h1><p data-i18n="zone_copy">Start with a quick diagnostic or choose a zone that suits your confidence.</p></div>
+        <div class="zone-grid zone-grid-large">
+          <article class="zone-card zone-explorer"><div class="zone-top"><span class="zone-icon">🌱</span><span class="level-pill" id="learn-band-explorer">PL1–PL2</span></div><h3 id="learn-title-explorer">Explorer</h3><p id="learn-subtitle-explorer">Build the foundations</p><p class="zone-description" data-i18n="explorer_desc">Build the foundations: bases, indices and repeated multiplication.</p><button class="button button-outline" id="learn-zone-explorer" type="button" data-i18n="start_zone">Start zone</button></article>
+          <article class="zone-card zone-investigator"><div class="zone-top"><span class="zone-icon">🔎</span><span class="level-pill" id="learn-band-investigator">PL3–PL4</span></div><h3 id="learn-title-investigator">Investigator</h3><p id="learn-subtitle-investigator">Discover and apply index laws</p><p class="zone-description" data-i18n="investigator_desc">Discover and apply the laws of indices.</p><button class="button button-outline" id="learn-zone-investigator" type="button" data-i18n="start_zone">Start zone</button></article>
+          <article class="zone-card zone-mastermind"><div class="zone-top"><span class="zone-icon">🚀</span><span class="level-pill" id="learn-band-mastermind">PL5–PL6</span></div><h3 id="learn-title-mastermind">Mastermind</h3><p id="learn-subtitle-mastermind">Reason and solve challenges</p><p class="zone-description" data-i18n="mastermind_desc">Reason, justify, critique and solve multi-step challenges.</p><button class="button button-outline" id="learn-zone-mastermind" type="button" data-i18n="start_zone">Start zone</button></article>
+        </div>
+        <section class="content-card curriculum-card">
+          <div class="section-heading compact"><div><p class="section-kicker" data-i18n="kssm_form3">KSSM MATHEMATICS • FORM 3</p><h2 data-i18n="curriculum_heading">What you will explore</h2><p data-i18n="curriculum_copy">Learning pathway based on KSSM Mathematics Form 3 topic: Indices.</p></div></div>
+          <div class="standard-list">
+            <div><span>01</span><p data-i18n="standard_11">1.1 Index notation and repeated multiplication</p></div>
+            <div><span>02</span><p data-i18n="standard_121">1.2.1 Multiplication of indices with the same base</p></div>
+            <div><span>03</span><p data-i18n="standard_122">1.2.2 Division of indices with the same base</p></div>
+            <div><span>04</span><p data-i18n="standard_123">1.2.3 Power of a power</p></div>
+            <div><span>05</span><p data-i18n="standard_124">1.2.4 Zero and negative indices</p></div>
+            <div><span>06</span><p data-i18n="standard_125">1.2.5 Fractional indices and roots</p></div>
+            <div><span>07</span><p data-i18n="standard_126">1.2.6 Operations involving laws of indices</p></div>
+            <div><span>08</span><p data-i18n="standard_127">1.2.7 Problem-solving involving laws of indices</p></div>
+          </div>
+          <p class="small-note" data-i18n="dskp_note">DSKP note: exploratory activities for Standards 1.2.1–1.2.3 use integer indices.</p>
+        </section>
+        <section class="content-card law-card">
+          <h2 data-i18n="law_title">Quick index-law guide</h2>
+          <div class="law-grid">
+            <div><strong>a<sup>m</sup> × a<sup>n</sup> = a<sup>m+n</sup></strong><span data-i18n="law_multiply">Same base ×: add the indices</span></div>
+            <div><strong>a<sup>m</sup> ÷ a<sup>n</sup> = a<sup>m−n</sup></strong><span data-i18n="law_divide">Same base ÷: subtract the indices</span></div>
+            <div><strong>(a<sup>m</sup>)<sup>n</sup> = a<sup>mn</sup></strong><span data-i18n="law_power">Power of a power: multiply the indices</span></div>
+            <div><strong>a<sup>0</sup> = 1</strong><span data-i18n="law_zero">Zero index: a⁰ = 1 (a ≠ 0)</span></div>
+            <div><strong>a<sup>−n</sup> = 1/a<sup>n</sup></strong><span data-i18n="law_negative">Negative index: reciprocal</span></div>
+            <div><strong>a<sup>1/n</sup> = ⁿ√a</strong><span data-i18n="law_fraction">Fractional index: root</span></div>
+          </div>
+          <p class="small-note" data-i18n="law_note">For the real-number rules shown, observe the stated restrictions on the base and values under roots.</p>
+        </section>
+      </section>
+
+      <!-- PRACTICE -->
+      <section class="page" id="page-practice">
+        <div class="practice-topline"><button class="back-link" id="practice-back" type="button">← <span data-i18n="back_zones">Back to learning zones</span></button><span class="session-score" id="session-score">0 / 0</span></div>
+        <div class="practice-card">
+          <div class="question-meta"><span class="question-mode" id="question-mode">Explorer</span><span id="question-counter">Question 1 / 6</span></div>
+          <div class="question-progress-track"><div class="question-progress-fill" id="question-progress"></div></div>
+          <div class="question-tags"><span class="tag tag-zone" id="question-zone">Explorer</span><span class="tag tag-twm" id="question-twm">TWM.01</span><span class="tag tag-standard" id="question-standard">KSSM 1.1</span></div>
+          <h1 class="question-prompt" id="question-prompt">Question loading…</h1>
+          <div class="answer-options">
+            <button class="answer-option" id="option-0" type="button"><span class="option-letter">A</span><span>Option A</span></button>
+            <button class="answer-option" id="option-1" type="button"><span class="option-letter">B</span><span>Option B</span></button>
+            <button class="answer-option" id="option-2" type="button"><span class="option-letter">C</span><span>Option C</span></button>
+            <button class="answer-option" id="option-3" type="button"><span class="option-letter">D</span><span>Option D</span></button>
+          </div>
+          <div class="hint-wrap"><button class="hint-button" id="hint-button" type="button" data-i18n="hint">Show me a hint</button><div class="hint-panel hidden" id="hint-panel"><strong>💡 Hint</strong><p id="hint-content"></p></div></div>
+          <div class="feedback-panel hidden" id="feedback-panel"><div id="feedback-content"></div></div>
+          <div class="practice-actions"><button class="button button-primary hidden" id="next-button" type="button" data-i18n="next">Next question</button></div>
+        </div>
+        <div class="practice-footer-note">✦ <span data-i18n="practice_thought">Think about the method. Your explanation matters as much as your answer.</span></div>
+      </section>
+
+      <!-- THINKING LAB -->
+      <section class="page" id="page-lab">
+        <div class="page-intro"><p class="section-kicker" data-i18n="thinking_kicker">THINK BEYOND THE ANSWER</p><h1 data-i18n="lab_heading">Mathematical Thinking Lab</h1><p data-i18n="lab_copy">Eight ways to think mathematically. Choose a challenge and practise the thinking process, not just the final answer.</p></div>
+        <div class="thinking-grid">
+          <article class="thinking-card"><span class="thinking-number">01</span><div><h3><span id="lab-name-01">Specialising</span></h3><p id="lab-desc-01">Choose examples and test a rule.</p></div><button id="lab-01" type="button" aria-label="Start TWM 01" data-i18n="try_challenge">Try challenge ↗</button></article>
+          <article class="thinking-card"><span class="thinking-number">02</span><div><h3><span id="lab-name-02">Generalising</span></h3><p id="lab-desc-02">Find patterns and express a rule.</p></div><button id="lab-02" type="button" data-i18n="try_challenge">Try challenge ↗</button></article>
+          <article class="thinking-card"><span class="thinking-number">03</span><div><h3><span id="lab-name-03">Conjecturing</span></h3><p id="lab-desc-03">Predict a mathematical relationship.</p></div><button id="lab-03" type="button" data-i18n="try_challenge">Try challenge ↗</button></article>
+          <article class="thinking-card"><span class="thinking-number">04</span><div><h3><span id="lab-name-04">Convincing</span></h3><p id="lab-desc-04">Justify a mathematical idea.</p></div><button id="lab-04" type="button" data-i18n="try_challenge">Try challenge ↗</button></article>
+          <article class="thinking-card"><span class="thinking-number">05</span><div><h3><span id="lab-name-05">Characterising</span></h3><p id="lab-desc-05">Describe mathematical properties.</p></div><button id="lab-05" type="button" data-i18n="try_challenge">Try challenge ↗</button></article>
+          <article class="thinking-card"><span class="thinking-number">06</span><div><h3><span id="lab-name-06">Classifying</span></h3><p id="lab-desc-06">Group expressions by their properties.</p></div><button id="lab-06" type="button" data-i18n="try_challenge">Try challenge ↗</button></article>
+          <article class="thinking-card"><span class="thinking-number">07</span><div><h3><span id="lab-name-07">Critiquing</span></h3><p id="lab-desc-07">Evaluate and identify errors.</p></div><button id="lab-07" type="button" data-i18n="try_challenge">Try challenge ↗</button></article>
+          <article class="thinking-card"><span class="thinking-number">08</span><div><h3><span id="lab-name-08">Improving</span></h3><p id="lab-desc-08">Refine a mathematical method.</p></div><button id="lab-08" type="button" data-i18n="try_challenge">Try challenge ↗</button></article>
+        </div>
+      </section>
+
+      <!-- PROGRESS -->
+      <section class="page" id="page-progress">
+        <div class="page-intro"><p class="section-kicker" data-i18n="progress_kicker">SMALL STEPS ADD UP</p><h1 data-i18n="progress_heading">Your learning progress</h1><p data-i18n="progress_copy">Your activity is saved on this device only. No account is required.</p></div>
+        <div class="stats-grid">
+          <article class="stat-card"><span class="stat-icon">📝</span><span class="stat-label" data-i18n="stat_attempted">Questions attempted</span><strong id="progress-attempted">0</strong></article>
+          <article class="stat-card"><span class="stat-icon">⭐</span><span class="stat-label" data-i18n="stat_correct">Correct answers</span><strong id="progress-correct">0</strong></article>
+          <article class="stat-card"><span class="stat-icon">🎯</span><span class="stat-label" data-i18n="stat_accuracy">Accuracy</span><strong id="progress-accuracy">0%</strong></article>
+        </div>
+        <div class="progress-columns">
+          <section class="content-card"><h2 data-i18n="zone_progress">Progress by zone</h2><div id="zone-progress-list"></div></section>
+          <section class="content-card"><h2 data-i18n="twm_progress">Thinking skills practice</h2><div id="twm-progress-list"></div></section>
+        </div>
+        <div class="privacy-note"><span>🔒</span><p data-i18n="privacy_copy">Your scores are stored locally in this browser. They are not sent to a server.</p></div>
+        <button class="button button-danger-soft" id="reset-progress" type="button" data-i18n="reset_progress">Reset my progress</button>
+      </section>
+
+      <!-- RESULTS -->
+      <section class="page" id="page-result">
+        <div class="result-card">
+          <div class="result-confetti">✦</div>
+          <p class="section-kicker" data-i18n="result_kicker">INDICES EXPLORER</p>
+          <h1 data-i18n="result_title">Your learning snapshot</h1>
+          <div class="result-score" id="result-score">0 / 0</div>
+          <div class="result-percent" id="result-percent">0%</div>
+          <p class="result-message" id="result-message">You have completed this practice set.</p>
+          <div class="recommendation-card"><span class="recommendation-label" data-i18n="recommended_zone">RECOMMENDED ZONE</span><strong id="result-zone">Explorer</strong><span class="level-pill" id="result-band">PL1–PL2</span></div>
+          <p class="small-note" id="result-detail"></p>
+          <button class="button button-primary" id="result-action" type="button" data-i18n="back_home">Back to home</button>
+          <button class="text-button centered" id="result-home" type="button" data-i18n="back_home">Back to home</button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="app-footer"><span class="footer-mark">i<sup>x</sup></span><span data-i18n="footer">A learning prototype • Check mathematical content with a teacher before classroom use.</span></footer>
+  </div>
+  <script type="py" src="./main.py"></script>
+</body>
+</html>
